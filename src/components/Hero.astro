@@ -1,38 +1,57 @@
 ---
 ---
 
-<section class="min-h-screen flex items-center pt-16 pb-24 px-4">
-  <div class="max-w-6xl mx-auto w-full">
-    <div class="max-w-3xl">
-      <!-- Chip -->
+<section class="min-h-screen relative flex items-center pt-16 overflow-hidden">
+
+  <div class="absolute inset-0 pointer-events-none">
+    <img
+      src="/hero-conf-v2.jpg"
+      alt=""
+      aria-hidden="true"
+      class="absolute inset-0 w-full h-full object-cover"
+      style="object-position: 55% center; opacity: 0.22;"
+    />
+    <!-- Left fade -->
+    <div class="absolute inset-0"
+      style="background: linear-gradient(to right, #0a1628 35%, #0a162890 55%, #0a162840 72%, #0a162880 85%, #0a1628 100%);">
+    </div>
+    <!-- Bottom fade -->
+    <div class="absolute inset-0"
+      style="background: linear-gradient(to top, #0a1628 0%, transparent 30%);">
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div class="relative z-10 max-w-6xl mx-auto w-full px-4 py-24">
+    <div class="max-w-2xl">
+
       <div class="inline-flex items-center gap-2 bg-blue-500/10 border border-blue-500/20 rounded-full px-4 py-1.5 mb-8">
         <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
         <span class="text-blue-400 text-sm font-medium">Open to volunteering for nonprofits &amp; eco causes</span>
       </div>
 
-      <!-- Name & tagline -->
       <h1 class="text-5xl sm:text-6xl lg:text-7xl font-bold mb-6 leading-tight">
         <span class="bg-gradient-to-r from-white via-blue-100 to-cyan-300 bg-clip-text text-transparent">
           Goran Ćudina
         </span>
       </h1>
+
       <p class="text-xl sm:text-2xl text-white/90 font-medium mb-4 leading-snug">
         I connect people, technology, and process —<br class="hidden sm:block" />
         so your business runs smarter.
       </p>
-      <p class="text-white/60 text-lg leading-relaxed mb-10 max-w-2xl">
+
+      <p class="text-white/60 text-lg leading-relaxed mb-10 max-w-xl">
         Head of Delivery &amp; Customer Success at Robotiq.ai. I turn complex automation
         challenges into measurable outcomes for companies across banking, telecom,
         hospitality, and manufacturing.
       </p>
 
-      <!-- CTA buttons -->
       <div class="flex flex-wrap gap-4">
         <a href="/contact" class="btn-primary">Let's Talk</a>
         <a href="/#experience" class="btn-secondary">See My Work</a>
       </div>
 
-      <!-- Stats -->
       <div class="grid grid-cols-3 gap-6 mt-16 pt-16 border-t border-white/10 max-w-md">
         <div>
           <div class="text-3xl font-bold text-white">17+</div>
@@ -47,12 +66,8 @@
           <div class="text-white/50 text-sm mt-1">industries served</div>
         </div>
       </div>
+
     </div>
   </div>
 
-  <!-- Background decoration -->
-  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
-    <div class="absolute top-1/4 right-0 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl"></div>
-    <div class="absolute bottom-1/4 left-0 w-64 h-64 bg-cyan-400/5 rounded-full blur-3xl"></div>
-  </div>
 </section>

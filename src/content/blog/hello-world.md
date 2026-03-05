@@ -18,4 +18,7 @@ Planiram pisati o web developmentu, otvorenom kodu, DevOps alatima i svemu što 
 - Osvrte na alate i tehnologije koje koristim
 - Iskustva s projekata na kojima radim
 
+### Tech
+Sjajno.
+
 Ostanite u tijeku. Više postova dolazi uskoro.
