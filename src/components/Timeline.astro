@@ -1,0 +1,110 @@
+---
+const experiences = [
+  {
+    company: 'Robotiq.ai',
+    role: 'Head of Delivery and Customer Success',
+    period: 'Oct 2024 — Present',
+    description: 'Leading delivery operations and customer success for a portfolio of 28+ enterprise clients across Croatia, Montenegro, and the broader region. Responsible for client satisfaction, team performance, and strategic account growth.',
+    tags: ['RPA', 'Customer Success', 'Delivery Management', 'Team Leadership'],
+    current: true,
+  },
+  {
+    company: 'Robotiq.ai',
+    role: 'Head of Customer Success',
+    period: 'Nov 2022 — Oct 2024',
+    description: 'Built and scaled the customer success function from the ground up. Defined engagement models, success metrics, and escalation processes that improved client retention and expansion.',
+    tags: ['Customer Success', 'Account Management', 'Process Design'],
+    current: false,
+  },
+  {
+    company: 'Robotiq.ai',
+    role: 'Senior RPA Consultant',
+    period: 'Mar 2022 — Nov 2022',
+    description: 'Delivered RPA implementations across banking and manufacturing clients. Hands-on development, process analysis, and client stakeholder management.',
+    tags: ['RPA', 'Process Analysis', 'Stakeholder Management'],
+    current: false,
+  },
+  {
+    company: 'Fortuna Entertainment Group',
+    role: 'Group Project Manager',
+    period: 'Oct 2020 — Mar 2022',
+    description: 'Led cross-functional digital projects across multiple markets. Responsible for project governance, vendor coordination, and delivery across a fast-moving, regulated industry.',
+    tags: ['Project Management', 'Digital Transformation', 'Vendor Management'],
+    current: false,
+  },
+  {
+    company: 'Procesna Inteligencija',
+    role: 'Senior Consultant',
+    period: 'Apr 2017 — Oct 2020',
+    description: 'Advised mid-to-large enterprises on Business Process Management, enterprise integration architecture, and IT strategy. Led discovery workshops and transformation roadmaps.',
+    tags: ['BPM', 'IT Strategy', 'Enterprise Integration', 'Consulting'],
+    current: false,
+  },
+  {
+    company: 'AD Plastik',
+    role: 'IT Project Manager',
+    period: 'Jan 2013 — Apr 2017',
+    description: 'Managed IT projects including SharePoint implementations, business analysis, and IoT initiatives in a manufacturing environment.',
+    tags: ['IT Project Management', 'SharePoint', 'Business Analysis', 'IoT'],
+    current: false,
+  },
+  {
+    company: 'Lama d.o.o.',
+    role: 'Software Developer',
+    period: 'Jun 2007 — Jan 2013',
+    description: 'Full-cycle software development with additional responsibilities in business analysis, project management, and SharePoint consulting.',
+    tags: ['Software Development', 'Business Analysis', 'SharePoint'],
+    current: false,
+  },
+];
+---
+
+<section id="experience" class="py-24 px-4">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-16">
+      <p class="section-subtitle">Career</p>
+      <h2 class="section-title">Work Experience</h2>
+    </div>
+
+    <div class="relative max-w-3xl mx-auto">
+      <!-- Vertical line -->
+      <div class="absolute left-4 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-blue-500/50 via-blue-500/20 to-transparent -translate-x-1/2"></div>
+
+      <div class="space-y-10">
+        {experiences.map((exp, i) => (
+          <div class={`relative flex flex-col md:flex-row gap-8 ${i % 2 === 0 ? 'md:flex-row-reverse' : ''}`}>
+            <!-- Dot -->
+            <div class="absolute left-4 md:left-1/2 top-6 w-3 h-3 rounded-full bg-blue-500 border-2 border-navy-900 -translate-x-1/2 z-10">
+              {exp.current && <span class="absolute inset-0 rounded-full bg-blue-400 animate-ping opacity-75"></span>}
+            </div>
+
+            <div class="hidden md:block md:w-1/2"></div>
+
+            <div class="ml-12 md:ml-0 md:w-1/2 card">
+              <div class="flex items-start justify-between mb-2">
+                <div>
+                  <h3 class="font-bold text-white text-lg">{exp.role}</h3>
+                  <p class="text-blue-400 font-medium">{exp.company}</p>
+                </div>
+                {exp.current && (
+                  <span class="bg-green-500/20 text-green-400 text-xs px-2 py-1 rounded-full border border-green-500/30 shrink-0 ml-2">
+                    Current
+                  </span>
+                )}
+              </div>
+              <p class="text-white/40 text-sm mb-3">{exp.period}</p>
+              <p class="text-white/70 text-sm leading-relaxed mb-4">{exp.description}</p>
+              <div class="flex flex-wrap gap-2">
+                {exp.tags.map(tag => (
+                  <span class="bg-blue-500/10 text-blue-400 text-xs px-2 py-1 rounded border border-blue-500/20">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

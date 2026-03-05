@@ -1,0 +1,54 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  pubDate: Date;
+  tags: string[];
+}
+
+const { title, description, pubDate, tags } = Astro.props;
+
+const formattedDate = pubDate.toLocaleDateString('hr-HR', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+---
+
+<BaseLayout title={`${title} — Goran Čudina`} description={description}>
+  <div class="max-w-3xl mx-auto px-4 py-24">
+    <a href="/blog" class="inline-flex items-center gap-2 text-blue-400 hover:text-blue-300 mb-8 transition-colors">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+      </svg>
+      Natrag na blog
+    </a>
+
+    <header class="mb-10">
+      <h1 class="text-4xl font-bold text-white mb-4">{title}</h1>
+      <div class="flex items-center gap-4 text-sm text-white/50">
+        <time datetime={pubDate.toISOString()}>{formattedDate}</time>
+        {tags.length > 0 && (
+          <div class="flex gap-2">
+            {tags.map(tag => (
+              <span class="bg-blue-500/20 text-blue-400 px-2 py-0.5 rounded text-xs">#{tag}</span>
+            ))}
+          </div>
+        )}
+      </div>
+    </header>
+
+    <article class="prose prose-invert prose-blue max-w-none
+      prose-headings:text-white
+      prose-p:text-white/80
+      prose-a:text-blue-400 prose-a:no-underline hover:prose-a:text-blue-300
+      prose-code:text-cyan-300 prose-code:bg-navy-800 prose-code:px-1 prose-code:rounded
+      prose-pre:bg-navy-800 prose-pre:border prose-pre:border-blue-500/20
+      prose-strong:text-white
+      prose-li:text-white/80">
+      <slot />
+    </article>
+  </div>
+</BaseLayout>

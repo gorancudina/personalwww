@@ -1,0 +1,50 @@
+---
+const skillCategories = [
+  {
+    title: 'Core Competencies',
+    icon: '🎯',
+    skills: ['Delivery Management', 'Customer Success', 'RPA & Process Automation', 'Project Management', 'Business Process Analysis', 'IT Strategy', 'Team Leadership', 'Stakeholder Management'],
+  },
+  {
+    title: 'Technologies & Platforms',
+    icon: '🛠️',
+    skills: ['Workato', 'Robotiq.ai Platform', 'Microsoft 365', 'Monday.com', 'Jira', 'SharePoint', 'Anthropic API / Claude', 'MCP (Model Context Protocol)'],
+  },
+  {
+    title: 'Industries',
+    icon: '🏭',
+    skills: ['Banking & Financial Services', 'Telecommunications', 'Hospitality', 'Manufacturing', 'Public Sector'],
+  },
+  {
+    title: 'Certifications',
+    icon: '📜',
+    skills: ['Scrum Master Certified (SMC)', 'Lean Six Sigma Yellow Belt', 'BSc — Information Systems', 'Creating a Culture of Strategy Execution', 'Becoming Indistractable'],
+  },
+];
+---
+
+<section id="skills" class="py-24 px-4 bg-navy-950/30">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-16">
+      <p class="section-subtitle">Expertise</p>
+      <h2 class="section-title">Skills & Tools</h2>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {skillCategories.map(cat => (
+        <div class="card">
+          <div class="text-2xl mb-3">{cat.icon}</div>
+          <h3 class="font-bold text-white mb-4">{cat.title}</h3>
+          <ul class="space-y-2">
+            {cat.skills.map(skill => (
+              <li class="flex items-center gap-2 text-sm text-white/70">
+                <span class="w-1.5 h-1.5 rounded-full bg-blue-400 shrink-0"></span>
+                {skill}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

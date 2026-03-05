@@ -1,0 +1,53 @@
+---
+---
+
+<section id="about" class="py-24 px-4 bg-navy-950/30">
+  <div class="max-w-6xl mx-auto">
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+      <div>
+        <p class="section-subtitle">About Me</p>
+        <h2 class="section-title mb-6">Nearly two decades at the intersection of business and technology</h2>
+        <div class="space-y-4 text-white/70 leading-relaxed">
+          <p>
+            I've spent nearly two decades at the intersection of business and technology — first as
+            a software developer, then as a consultant, and now leading delivery and customer success
+            for one of the region's most focused RPA and AI automation companies.
+          </p>
+          <p>
+            At <span class="text-blue-400 font-medium">Robotiq.ai</span>, I'm responsible for making
+            sure our clients don't just implement automation — they actually get value from it. That
+            means managing a portfolio of 28+ active clients, aligning technical delivery with business
+            goals, and building long-term relationships that go beyond the project handover.
+          </p>
+          <p>
+            Before that, I led digital transformation projects at <span class="text-blue-400 font-medium">Fortuna Entertainment Group</span> and
+            spent years as a senior consultant at <span class="text-blue-400 font-medium">Procesna Inteligencija</span>,
+            advising enterprises on BPM, enterprise integration, and IT strategy.
+          </p>
+        </div>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <span class="bg-blue-500/10 border border-blue-500/20 text-blue-300 text-sm px-3 py-1.5 rounded-lg">BSc Information Systems</span>
+          <span class="bg-blue-500/10 border border-blue-500/20 text-blue-300 text-sm px-3 py-1.5 rounded-lg">Scrum Master Certified</span>
+          <span class="bg-blue-500/10 border border-blue-500/20 text-blue-300 text-sm px-3 py-1.5 rounded-lg">Lean Six Sigma Yellow Belt</span>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        {[
+          { icon: '🎯', title: 'Delivery & Project Management', desc: 'Full delivery lifecycle — from scoping and onboarding to go-live and ongoing optimization.' },
+          { icon: '🤝', title: 'Customer Success', desc: '28+ clients across industries. Building relationships, not just accounts.' },
+          { icon: '🤖', title: 'RPA & AI Automation', desc: 'Banking, telecom, hospitality, manufacturing — helping organizations deploy digital workers that actually stick.' },
+          { icon: '👥', title: 'Team Leadership', desc: 'Leading the Delivery team at Robotiq.ai, driving quality standards and cross-functional coordination.' },
+        ].map(item => (
+          <div class="card flex gap-4">
+            <span class="text-2xl shrink-0">{item.icon}</span>
+            <div>
+              <h3 class="font-semibold text-white mb-1">{item.title}</h3>
+              <p class="text-white/60 text-sm">{item.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

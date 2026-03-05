@@ -1,0 +1,40 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  pubDate: Date;
+  tags: string[];
+  slug: string;
+}
+
+const { title, description, pubDate, tags, slug } = Astro.props;
+
+const formattedDate = pubDate.toLocaleDateString('hr-HR', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+---
+
+<a href={`/blog/${slug}`} class="card block group">
+  <div class="flex items-center gap-2 mb-3">
+    {tags.slice(0, 2).map(tag => (
+      <span class="bg-blue-500/10 text-blue-400 text-xs px-2 py-0.5 rounded border border-blue-500/20">
+        #{tag}
+      </span>
+    ))}
+  </div>
+  <h3 class="font-bold text-white text-lg mb-2 group-hover:text-blue-300 transition-colors">
+    {title}
+  </h3>
+  <p class="text-white/60 text-sm leading-relaxed mb-4 line-clamp-2">{description}</p>
+  <div class="flex items-center justify-between">
+    <time class="text-white/40 text-xs" datetime={pubDate.toISOString()}>{formattedDate}</time>
+    <span class="text-blue-400 text-sm font-medium group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
+      Čitaj
+      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+      </svg>
+    </span>
+  </div>
+</a>

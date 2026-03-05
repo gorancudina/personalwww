@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogCard from '../../components/BlogCard.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+---
+
+<BaseLayout
+  title="Blog — Goran Ćudina"
+  description="Articles on automation, RPA, technology, and business transformation."
+>
+  <div class="max-w-6xl mx-auto px-4 py-24">
+    <div class="mb-16">
+      <p class="section-subtitle">Writing</p>
+      <h1 class="section-title">Blog</h1>
+      <p class="text-white/60 mt-4 max-w-2xl">
+        Thoughts on automation, RPA, customer success, and the intersection of business and technology.
+      </p>
+    </div>
+
+    {posts.length > 0 ? (
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {posts.map(post => (
+          <BlogCard
+            title={post.data.title}
+            description={post.data.description}
+            pubDate={post.data.pubDate}
+            tags={post.data.tags}
+            slug={post.slug}
+          />
+        ))}
+      </div>
+    ) : (
+      <p class="text-white/50 text-center py-16">Posts coming soon...</p>
+    )}
+  </div>
+</BaseLayout>
